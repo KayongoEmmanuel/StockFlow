@@ -19,11 +19,6 @@ app.use(express.json());
 app.use('/auth',authrouter);
 app.use('/products', authMiddleware, productsRouter);
 app.use('/orders', authMiddleware, ordersRouter);
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Routes
-app.get('/', (req, res) => {
-    console.log("API IS SUCCESSFULLY RUNNING");
-});
+app.use(express.static(path.join(__dirname, '../public')));
 
 export default app;

@@ -3,6 +3,8 @@ import bcrypt from "bcrypt";
 import request from "supertest";
 import { jest, describe, it ,afterEach,expect, beforeAll,beforeEach } from "@jest/globals";
 
+process.env.JWT_SECRET = 'secret';
+
 jest.unstable_mockModule('../src/prismaconfig', () => ({
     default: {
         user: {

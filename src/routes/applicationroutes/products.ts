@@ -1,7 +1,6 @@
 import express, { Response } from "express";
 import type { Prisma } from "@prisma/client";
 import prisma from "../../prismaconfig";
-import authMiddleware from "../../middleware/authmiddleware";
 
 interface AuthenticatedRequest extends express.Request {
     userId?: number;
@@ -11,7 +10,6 @@ const productsRouter = express.Router();
 
 productsRouter.get(
     "/",
-    authMiddleware,
     async (req: AuthenticatedRequest, res: Response) => {
         try {
             // 1. Get authenticated user's ID
