@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101828" />
+  <meta name="description" content="StockFlow inventory management dashboard" />
+  <title>StockFlow — Inventory Management</title>
+
+  <!-- Fanta CSS framework -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fantacss@1.0.0/dist/fanta.css" />
+  <!-- StockFlow custom styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StockFlow home" data-page="dashboard">
+        <span class="brand-mark"><i class="fa-solid fa-cubes-stacked"></i></span>
+        <span>stock<span>flow</span></span>
+      </a>
+
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">S</div>
+        <div class="workspace-copy">
+          <strong>StockFlow Store</strong>
+          <small>Workspace</small>
+        </div>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i><span>Overview</span></button>
+        <button class="nav-link" data-page="products"><i class="fa-solid fa-box"></i><span>Products</span><span class="nav-count">128</span></button>
+        <button class="nav-link" data-page="orders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></button>
+        <button class="nav-link" data-page="customers"><i class="fa-solid fa-users"></i><span>Customers</span></button>
+        <button class="nav-link" data-page="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></button>
+      </nav>
+
+      <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+      <nav class="nav-menu" aria-label="Management navigation">
+        <button class="nav-link" data-page="inventory"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></button>
+        <button class="nav-link" data-page="team"><i class="fa-solid fa-user-group"></i><span>Team members</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i class="fa-regular fa-circle-question"></i></div>
+          <strong>Need a hand?</strong>
+          <p>Visit our help center for tips and guides.</p>
+          <a href="#" id="helpLink">Get support <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <button class="nav-link" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+        <button class="profile-button" id="profileButton">
+          <span class="profile-avatar">JD</span>
+          <span class="profile-copy"><strong>James Davis</strong><small>Store owner</small></span>
+          <i class="fa-solid fa-ellipsis"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch" type="search" placeholder="Search anything..." /><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button>
+          <div class="topbar-divider"></div>
+          <span class="topbar-date" id="todayDate"></span>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-view active" id="page-dashboard">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">TUESDAY, YOUR BUSINESS AT A GLANCE</p>
+              <h1>Good morning, James <span class="wave">✦</span></h1>
+              <p class="page-subtitle">Here's what's happening with your store today.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-secondary" id="exportReport"><i class="fa-solid fa-arrow-down-to-line"></i> Export report</button>
+              <button class="button button-primary" id="newOrder"><i class="fa-solid fa-plus"></i> Create order</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Total revenue</span><span class="stat-icon purple"><i class="fa-solid fa-wallet"></i></span></div>
+              <div class="stat-value">USh 24,580.00</div>
+              <div class="stat-foot"><span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 12.8%</span><span>vs. last month</span></div>
+              <div class="sparkline spark-purple"><span style="height:35%"></span><span style="height:48%"></span><span style="height:42%"></span><span style="height:65%"></span><span style="height:55%"></span><span style="height:76%"></span><span style="height:68%"></span><span style="height:92%"></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Total orders</span><span class="stat-icon blue"><i class="fa-solid fa-bag-shopping"></i></span></div>
+              <div class="stat-value">1,284</div>
+              <div class="stat-foot"><span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 8.2%</span><span>vs. last month</span></div>
+              <div class="sparkline spark-blue"><span style="height:55%"></span><span style="height:43%"></span><span style="height:62%"></span><span style="height:51%"></span><span style="height:78%"></span><span style="height:70%"></span><span style="height:83%"></span><span style="height:95%"></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Products in stock</span><span class="stat-icon green"><i class="fa-solid fa-boxes-stacked"></i></span></div>
+              <div class="stat-value">3,642</div>
+              <div class="stat-foot"><span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 4.6%</span><span>vs. last month</span></div>
+              <div class="sparkline spark-green"><span style="height:42%"></span><span style="height:58%"></span><span style="height:50%"></span><span style="height:72%"></span><span style="height:65%"></span><span style="height:80%"></span><span style="height:76%"></span><span style="height:91%"></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Low stock items</span><span class="stat-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></span></div>
+              <div class="stat-value">18</div>
+              <div class="stat-foot"><span class="trend negative"><i class="fa-solid fa-arrow-trend-up"></i> 3 items</span><span>need attention</span></div>
+              <div class="stat-note"><i class="fa-solid fa-circle-exclamation"></i> Review inventory levels</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel revenue-panel">
+              <div class="panel-heading">
+                <div><h2>Revenue overview</h2><p>Track your store's performance over time.</p></div>
+                <select class="select-control" id="revenueRange" aria-label="Revenue period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+              </div>
+              <div class="chart-summary"><strong>USh 24,580.00</strong><span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 12.8%</span></div>
+              <div class="chart-wrap"><canvas id="revenueChart" aria-label="Revenue chart"></canvas></div>
+            </section>
+
+            <section class="panel inventory-panel">
+              <div class="panel-heading"><div><h2>Inventory summary</h2><p>Stock distribution by category.</p></div><button class="more-button" aria-label="More options"><i class="fa-solid fa-ellipsis"></i></button></div>
+              <div class="inventory-chart-wrap"><canvas id="inventoryChart" aria-label="Inventory chart"></canvas><div class="donut-center"><strong>3,642</strong><small>Total items</small></div></div>
+              <div class="legend-list">
+                <div><span class="legend-dot dot-purple"></span><span>Electronics</span><strong>42%</strong></div>
+                <div><span class="legend-dot dot-blue"></span><span>Accessories</span><strong>28%</strong></div>
+                <div><span class="legend-dot dot-green"></span><span>Furniture</span><strong>18%</strong></div>
+                <div><span class="legend-dot dot-orange"></span><span>Other</span><strong>12%</strong></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <section class="panel table-panel">
+              <div class="panel-heading"><div><h2>Recent orders</h2><p>Your latest customer transactions.</p></div><button class="text-button" data-page="orders">View all <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="table-scroll"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recentOrdersBody">
+                <tr><td class="order-id">#SF-1048</td><td><span class="customer-cell"><span class="customer-avatar avatar-a">AM</span>Alex Morgan</span></td><td>Dec 15, 2026</td><td class="amount">USh 420.00</td><td><span class="status paid">Completed</span></td></tr>
+                <tr><td class="order-id">#SF-1047</td><td><span class="customer-cell"><span class="customer-avatar avatar-b">SL</span>Sarah Lee</span></td><td>Dec 15, 2026</td><td class="amount">USh 185.50</td><td><span class="status pending">Pending</span></td></tr>
+                <tr><td class="order-id">#SF-1046</td><td><span class="customer-cell"><span class="customer-avatar avatar-c">DW</span>David Wilson</span></td><td>Dec 14, 2026</td><td class="amount">USh 760.00</td><td><span class="status paid">Completed</span></td></tr>
+                <tr><td class="order-id">#SF-1045</td><td><span class="customer-cell"><span class="customer-avatar avatar-d">EB</span>Emma Brown</span></td><td>Dec 14, 2026</td><td class="amount">USh 92.00</td><td><span class="status cancelled">Cancelled</span></td></tr>
+              </tbody></table></div>
+            </section>
+            <section class="panel low-stock-panel">
+              <div class="panel-heading"><div><h2>Low stock alert</h2><p>Products running low.</p></div><span class="alert-count">4 alerts</span></div>
+              <div class="stock-alert-list">
+                <div class="stock-alert"><span class="product-thumb thumb-purple"><i class="fa-solid fa-headphones"></i></span><div class="stock-product"><strong>Wireless Headphones</strong><small>SKU: WH-2048</small></div><div class="stock-level"><strong>4 left</strong><small>Min. 10</small></div></div>
+                <div class="stock-alert"><span class="product-thumb thumb-blue"><i class="fa-solid fa-keyboard"></i></span><div class="stock-product"><strong>Mechanical Keyboard</strong><small>SKU: MK-1022</small></div><div class="stock-level"><strong>6 left</strong><small>Min. 12</small></div></div>
+                <div class="stock-alert"><span class="product-thumb thumb-green"><i class="fa-solid fa-computer-mouse"></i></span><div class="stock-product"><strong>Wireless Mouse</strong><small>SKU: WM-3091</small></div><div class="stock-level"><strong>2 left</strong><small>Min. 8</small></div></div>
+                <div class="stock-alert"><span class="product-thumb thumb-orange"><i class="fa-solid fa-plug"></i></span><div class="stock-product"><strong>USB-C Hub</strong><small>SKU: UH-5510</small></div><div class="stock-level"><strong>3 left</strong><small>Min. 10</small></div></div>
+              </div>
+              <button class="button button-secondary button-full" data-page="inventory">Manage inventory</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-products">
+          <div class="page-heading"><div><p class="eyebrow">YOUR CATALOG</p><h1>Products</h1><p class="page-subtitle">Manage and keep track of your store inventory.</p></div><button class="button button-primary" id="addProduct"><i class="fa-solid fa-plus"></i> Add product</button></div>
+          <section class="panel table-panel full-panel">
+            <div class="toolbar"><label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input id="productSearch" type="search" placeholder="Search products..." /></label><select class="select-control" id="stockFilter"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="in">In stock</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>CATEGORY</th><th>PRICE</th><th>QUANTITY</th><th>STATUS</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-orders">
+          <div class="page-heading"><div><p class="eyebrow">SALES MANAGEMENT</p><h1>Orders</h1><p class="page-subtitle">View and manage customer orders.</p></div><button class="button button-primary" id="newOrder2"><i class="fa-solid fa-plus"></i> Create order</button></div>
+          <section class="panel table-panel full-panel"><div class="toolbar"><label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input id="orderSearch" type="search" placeholder="Search orders or customers..." /></label><select class="select-control"><option>All statuses</option><option>Completed</option><option>Pending</option><option>Cancelled</option></select></div><div class="table-scroll"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
+        </section>
+
+        <section class="page-view placeholder-page" id="page-customers"><div class="page-heading"><div><p class="eyebrow">RELATIONSHIPS</p><h1>Customers</h1><p class="page-subtitle">Your customer management workspace.</p></div></div><div class="empty-state"><i class="fa-solid fa-users"></i><h2>Customer management</h2><p>Connect your customer API to display customer records here.</p></div></section>
+        <section class="page-view placeholder-page" id="page-analytics"><div class="page-heading"><div><p class="eyebrow">BUSINESS INSIGHTS</p><h1>Analytics</h1><p class="page-subtitle">Understand how your business is performing.</p></div></div><div class="empty-state"><i class="fa-solid fa-chart-line"></i><h2>Analytics workspace</h2><p>Detailed analytics will appear here when connected to your API.</p></div></section>
+        <section class="page-view placeholder-page" id="page-inventory"><div class="page-heading"><div><p class="eyebrow">STOCK CONTROL</p><h1>Inventory</h1><p class="page-subtitle">Monitor stock levels and replenishment needs.</p></div></div><div class="empty-state"><i class="fa-solid fa-warehouse"></i><h2>Inventory management</h2><p>Connect your inventory endpoints to manage stock levels here.</p></div></section>
+        <section class="page-view placeholder-page" id="page-team"><div class="page-heading"><div><p class="eyebrow">PEOPLE</p><h1>Team members</h1><p class="page-subtitle">Manage the people who help run your store.</p></div></div><div class="empty-state"><i class="fa-solid fa-user-group"></i><h2>Team workspace</h2><p>Team access can be enabled when your business and role model is ready.</p></div></section>
+        <section class="page-view placeholder-page" id="page-settings"><div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="page-subtitle">Manage your StockFlow preferences.</p></div></div><div class="empty-state"><i class="fa-solid fa-gear"></i><h2>Settings</h2><p>Account and workspace settings will live here.</p></div></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">INVENTORY</p><h2 id="productModalTitle">Add a product</h2></div><button class="icon-button" data-close-modal aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="productForm" class="modal-form">
+        <label>Product name<input name="name" required placeholder="e.g. Wireless headphones" /></label>
+        <div class="form-row"><label>SKU<input name="sku" required placeholder="e.g. WH-2048" /></label><label>Category<input name="category" required placeholder="e.g. Electronics" /></label></div>
+        <div class="form-row"><label>Price (USh)<input name="price" type="number" min="0" step="0.01" required placeholder="0.00" /></label><label>Quantity<input name="quantity" type="number" min="0" step="1" required placeholder="0" /></label></div>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close-modal>Cancel</button><button type="submit" class="button button-primary">Save product</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"><i class="fa-solid fa-circle-check"></i><span id="toastMessage">Done</span></div>
+
+<script>
+const demoProducts = [
+  {name:"Wireless Headphones",sku:"WH-2048",category:"Electronics",price:89.99,quantity:4},
+  {name:"Mechanical Keyboard",sku:"MK-1022",category:"Accessories",price:129.00,quantity:6},
+  {name:"Wireless Mouse",sku:"WM-3091",category:"Accessories",price:39.50,quantity:2},
+  {name:"USB-C Hub",sku:"UH-5510",category:"Electronics",price:54.00,quantity:3},
+  {name:"Monitor Stand",sku:"MS-2011",category:"Furniture",price:45.00,quantity:32},
+  {name:"Laptop Pro 14",sku:"LP-1401",category:"Electronics",price:1299.00,quantity:18},
+  {name:"Desk Lamp",sku:"DL-3300",category:"Furniture",price:32.00,quantity:0},
+  {name:"Webcam HD",sku:"WC-2210",category:"Electronics",price:74.00,quantity:24}
+];
+const demoOrders = [
+  {id:"#SF-1048",customer:"Alex Morgan",date:"Dec 15, 2026",items:3,amount:420,status:"Completed"},
+  {id:"#SF-1047",customer:"Sarah Lee",date:"Dec 15, 2026",items:1,amount:185.5,status:"Pending"},
+  {id:"#SF-1046",customer:"David Wilson",date:"Dec 14, 2026",items:5,amount:760,status:"Completed"},
+  {id:"#SF-1045",customer:"Emma Brown",date:"Dec 14, 2026",items:2,amount:92,status:"Cancelled"},
+  {id:"#SF-1044",customer:"Noah Clark",date:"Dec 13, 2026",items:4,amount:315,status:"Completed"}
+];
+const $ = (s,root=document) => root.querySelector(s);
+const $$ = (s,root=document) => [...root.querySelectorAll(s)];
+const money = n => "USh "+Number(n).toLocaleString("en-UG",{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(message){$("#toastMessage").textContent=message;$("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),2600)}
+function showPage(page){
+  $$(".page-view").forEach(el=>el.classList.toggle("active",el.id===`page-${page}`));
+  $$(".nav-link[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+  $("#breadcrumbCurrent").textContent=page.charAt(0).toUpperCase()+page.slice(1);
+  $("#sidebar").classList.remove("open");
+}
+$$("[data-page]").forEach(el=>el.addEventListener("click",()=>showPage(el.dataset.page)));
+$("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+$("#todayDate").textContent=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric"}).format(new Date());
+
+function renderProducts(){
+  const term=($("#productSearch")?.value||"").toLowerCase();
+  const filter=$("#stockFilter")?.value||"all";
+  const list=demoProducts.filter(p=>(p.name.toLowerCase().includes(term)||p.sku.toLowerCase().includes(term))&&(filter==="all"||(filter==="low"?p.quantity<=10:p.quantity>10)));
+  $("#productsBody").innerHTML=list.map(p=>`<tr><td><span class="product-table-cell"><span class="product-thumb thumb-blue"><i class="fa-solid fa-box"></i></span><strong>${p.name}</strong></span></td><td>${p.sku}</td><td>${p.category}</td><td class="amount">${money(p.price)}</td><td>${p.quantity}</td><td><span class="status ${p.quantity===0?"cancelled":p.quantity<=10?"pending":"paid"}">${p.quantity===0?"Out of stock":p.quantity<=10?"Low stock":"In stock"}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty-cell">No products match your search.</td></tr>';
+}
+function renderOrders(){
+ const term=($("#orderSearch")?.value||"").toLowerCase();
+ const list=demoOrders.filter(o=>o.id.toLowerCase().includes(term)||o.customer.toLowerCase().includes(term));
+ $("#ordersBody").innerHTML=list.map(o=>`<tr><td class="order-id">${o.id}</td><td>${o.customer}</td><td>${o.date}</td><td>${o.items}</td><td class="amount">${money(o.amount)}</td><td><span class="status ${o.status==="Completed"?"paid":o.status==="Pending"?"pending":"cancelled"}">${o.status}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty-cell">No orders match your search.</td></tr>';
+}
+$("#productSearch").addEventListener("input",renderProducts);
+$("#stockFilter").addEventListener("change",renderProducts);
+$("#orderSearch").addEventListener("input",renderOrders);
+renderProducts();renderOrders();
+
+const modal=$("#productModal");
+function openModal(){modal.classList.add("visible");modal.setAttribute("aria-hidden","false")}
+function closeModal(){modal.classList.remove("visible");modal.setAttribute("aria-hidden","true")}
+$("#addProduct").addEventListener("click",openModal);
+$$("[data-close-modal]").forEach(b=>b.addEventListener("click",closeModal));
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+$("#productForm").addEventListener("submit",e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget));
+ if(demoProducts.some(p=>p.sku.toLowerCase()===data.sku.toLowerCase())){toast("That SKU already exists.");return}
+ demoProducts.unshift({name:data.name,sku:data.sku,category:data.category,price:Number(data.price),quantity:Number(data.quantity)});
+ renderProducts();e.currentTarget.reset();closeModal();toast("Product added to this demo.");
+});
+function createOrder(){toast("Order creation will be connected to your backend API.");}
+$("#newOrder").addEventListener("click",createOrder);$("#newOrder2").addEventListener("click",createOrder);
+$("#exportReport").addEventListener("click",()=>{
+ const rows=[["Product","SKU","Category","Price","Quantity"],...demoProducts.map(p=>[p.name,p.sku,p.category,p.price,p.quantity])];
+ const csv=rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="stockflow-products-demo.csv";a.click();URL.revokeObjectURL(a.href);toast("Demo product report exported.");
+});
+$("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();if(demoProducts.some(p=>p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q))){showPage("products");$("#productSearch").value=e.target.value;renderProducts()}else if(demoOrders.some(o=>o.customer.toLowerCase().includes(q)||o.id.toLowerCase().includes(q))){showPage("orders");$("#orderSearch").value=e.target.value;renderOrders()}else toast("No matching demo records found.")}});
+$("#helpLink").addEventListener("click",e=>{e.preventDefault();toast("Add your support URL here.")});
+$("#profileButton").addEventListener("click",()=>toast("Profile menu is a UI placeholder."));
+$$(".notification-button").forEach(b=>b.addEventListener("click",()=>toast("You're all caught up.")));
+
+if(window.Chart){
+ new Chart($("#revenueChart"),{type:"line",data:{labels:["Nov 17","Nov 21","Nov 25","Nov 29","Dec 3","Dec 7","Dec 11","Dec 15"],datasets:[{label:"Revenue",data:[1200,1850,1600,2450,2100,3100,2750,3900],borderColor:"#6658e8",backgroundColor:"rgba(102,88,232,.10)",fill:true,tension:.4,borderWidth:2.5,pointRadius:0,pointHoverRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{displayColors:false,callbacks:{label:c=>money(c.parsed.y)}}},scales:{x:{grid:{display:false},ticks:{color:"#98a2b3",font:{size:11}}},y:{beginAtZero:true,grid:{color:"#eef0f4"},border:{display:false},ticks:{color:"#98a2b3",font:{size:11},callback:v=>"USh "+v.toLocaleString("en-UG")}}}}});
+ new Chart($("#inventoryChart"),{type:"doughnut",data:{labels:["Electronics","Accessories","Furniture","Other"],datasets:[{data:[42,28,18,12],backgroundColor:["#6658e8","#4b91e8","#2eb89a","#f2a64a"],borderWidth:0,hoverOffset:4}]},options:{cutout:"76%",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw}%`}}}}});
+}
+$("#revenueRange").addEventListener("change",e=>toast(`Showing demo revenue for the last ${e.target.value} days.`));
+</script>
+
+</body>
+</html>
