@@ -24,7 +24,12 @@ function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunc
         return;
     }
 
-    const jwtSecret: string = process.env.JWT_SECRET || 'default_secret_key';
+    const jwtSecret = process.env.JWT_SECRET;
+
+    if (!jwtSecret) {
+        res.status(500).json({ message: 'Authentication is not configured' });
+        return;
+    }
 
     try {
         // This line throws an error if the token is expired or invalid

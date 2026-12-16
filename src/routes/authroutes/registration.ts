@@ -61,6 +61,11 @@ authrouter.post('/register', async (req: Request<SignupBody>, res: Response<Auth
                 });
             }
 
+            const jwtSecret = process.env.JWT_SECRET;
+            if (!jwtSecret) {
+                throw new Error('JWT_SECRET is not configured');
+            }
+
             // Hash password
             const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -83,7 +88,7 @@ authrouter.post('/register', async (req: Request<SignupBody>, res: Response<Auth
                 },
                 token: jwt.sign(
                     { userId: newUser.id },
-                    process.env.JWT_SECRET || 'secret',
+                    jwtSecret,
                     { expiresIn: '1d' }
                 )
             });
