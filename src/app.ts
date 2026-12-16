@@ -1,6 +1,7 @@
 // src/app.ts
 import productsRouter from './routes/applicationroutes/products';
 import express from 'express';
+import { Request, Response } from 'express';
 import authrouter from './routes/authroutes/registration';
 import authMiddleware from './middleware/authmiddleware';
 import ordersRouter from './routes/applicationroutes/orders';
@@ -21,9 +22,12 @@ app.use('/products', authMiddleware, productsRouter);
 app.use('/orders', authMiddleware, ordersRouter);
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Routes
-app.get('/', (req, res) => {
-    console.log("API IS SUCCESSFULLY RUNNING");
+// send the index.html file to the user to be displayed in the frontend
+app.get("/", (req: Request, res: Response) => {
+    console.log("Response to the root directory has been detected!");
+    // Here we use the public directory after we have related it to the index file.
+    const index = path.join(__dirname, "public", "index.html");
+    res.status(200).sendFile(index);
 });
 
 export default app;
