@@ -14,6 +14,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
     steps:
       # Copy the repository code to the runner
       - name: Checkout repository
@@ -29,10 +32,6 @@ jobs:
       # Install dependencies
       - name: Install dependencies
         run: npm ci
-
-      - name: Add an environment variable
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}  
 
       # Generate Prisma Client
       - name: Generate Prisma Client
