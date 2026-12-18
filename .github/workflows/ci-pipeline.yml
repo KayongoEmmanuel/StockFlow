@@ -1,33 +1,41 @@
+
 name: Continuous tests
+
 on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
       - main
+
 jobs:
   test:
     runs-on: ubuntu-latest
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      #  Copy the repo code to a virtual environment
-      name: Checkout repository
-      - uses: actions/checkout@v3
-      # Set up the node environment
-      name: Set up Node.js
-      - uses: actions/setup-node@v3
-        with: 
+      # Copy the repository code to the runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Set up the Node.js environment
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
           node-version: '20.19.0'
-          cache: 'npm'       
+          cache: 'npm'
+
       # Install dependencies
-      name: Install dependencies
-      - run: npm ci
-      # Generate prisma client
-      name: Generate Prisma Client
-      - run: npx prisma generate
+      - name: Install dependencies
+        run: npm ci
+
+      # Generate Prisma Client
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
       # Run tests
-      env:
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}    
-      - run: npm test    
+      - name: Run tests
+        run: npm test
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
