@@ -5,8 +5,13 @@ import prisma from '../../prismaconfig';
 
 const productsRouter = express.Router();
 
+//Create a new object for the userid in the request object
+interface RequestWithUserId extends Request {
+    userId?: string;
+}
+
 // Get all products with pagination 
-productsRouter.get('/', async (req: Request, res: Response) => {
+productsRouter.get('/', async (req: RequestWithUserId, res: Response) => {
     // Get the page and limit parameters
     const pageParam = req.query.page ?? "1";
     const limitParam = req.query.limit ?? "10";
@@ -34,8 +39,20 @@ productsRouter.get('/', async (req: Request, res: Response) => {
     // Calculate the offset for pagination
     const skip = (page - 1) * limit;
 
+    // Get the userId 
+    const userId = req.userId;
+
     // Do database work to get the products with pagination
-    try {}
+    try {
+        const [products, totalCount] = await prisma.$transaction([
+            prisma.product.findMany({
+               where: {
+                userId:? userId
+               }
+            }),
+            prisma.product.count(),
+        ]);
+    }
     
 });
 
