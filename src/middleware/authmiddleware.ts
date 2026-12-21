@@ -35,7 +35,7 @@ function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunc
             return;
         }
 
-        req .userId = parseInt(decoded.userId, 10); 
+        req.userId = parseInt(decoded.userId, 10); 
         
         next(); 
         
