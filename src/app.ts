@@ -4,7 +4,7 @@ import express from 'express';
 import { Request, Response } from 'express';
 import authrouter from './routes/authroutes/registration';
 import authMiddleware from './middleware/authmiddleware';
-import ordersRouter from './routes/applicationroutes/orders';
+import orderRouter from './routes/applicationroutes/orders';
 import path, {dirname} from 'path';
 import { fileURLToPath } from 'url';
 
@@ -19,7 +19,7 @@ const __dirname = dirname(__filename);
 app.use(express.json());
 app.use('/auth',authrouter);
 app.use('/products', authMiddleware, productsRouter);
-app.use('/orders', authMiddleware, ordersRouter);
+app.use('/orders', authMiddleware, orderRouter);
 app.use(express.static(path.join(__dirname, 'public')));
 
 // send the index.html file to the user to be displayed in the frontend
