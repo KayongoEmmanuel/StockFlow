@@ -63,7 +63,7 @@ orderRouter.get("/", async (req: Requestwithuser, res: Response) => {
         const totalPages = Math.ceil(totalOrders / limit);
 
         res.status(200).json({
-            orders,
+            data: orders,
             totalOrders,
             totalPages,
             currentPage: page,
