@@ -10,7 +10,11 @@ interface Requestwithuser extends express.Request {
 
 orderRouter.get("/", async (req: Requestwithuser, res: Response) => {
     // Get information from the request object
-    const userId = req.userId;
+    const userId = req.userId;  
+    if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+    }
+
     const pageParam = req.query.page ?? "1";
     const limitParam = req.query.limit ?? "10";
 
@@ -59,7 +63,7 @@ orderRouter.get("/", async (req: Requestwithuser, res: Response) => {
         const totalPages = Math.ceil(totalOrders / limit);
 
         res.status(200).json({
-            orders,
+            data: orders,
             totalOrders,
             totalPages,
             currentPage: page,
