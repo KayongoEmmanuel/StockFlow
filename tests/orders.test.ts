@@ -3,12 +3,9 @@ import jwt from 'jsonwebtoken';
 import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals';
 
 
-// Mock the prisma module
+// If we want to ge the prisma client from the prismaconfig.ts file, we need to mock it first before importing the app.ts file.
 jest.unstable_mockModule('../src/prismaconfig', () => ({
     default: {
-        user: {
-            findUnique: jest.fn()
-        },
         order: {
             findMany: jest.fn(),
             count: jest.fn()
@@ -53,7 +50,38 @@ describe('GET /orders', () => {
             }
         ];
 
-        // Mock the userId retrieving
-        jest.mocked(prisma.user)
+        // Mock the retrieving of the orders and the total count of orders for user 2
+        jest.mocked(prisma.order.findMany).mockResolvedValue(mockOrders);
+        const count = jest.mocked(prisma.order.count).mockResolvedValue(mockOrders.length);
+
+        jest.mocked(prisma.$transaction).mockResolvedValue([
+            mockOrders,
+            count
+        ])
+
+
+        // Make the GET request to /orders with the Authorization header
+        const response = await request(app)
+            .get('/orders')
+            .set('Authorization', `Bearer ${token}`)
+            .query({ page: '1', limit: '10' });
+
+        // Assert the response status and body
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({
+            orders: mockOrders,
+            totalOrders: mockOrders.length
+        });
+
+        // Assert that the prisma methods were called with the correct parameters
+        expect(prisma.order.findMany).toHaveBeenCalledWith({
+            where: { userId: 1 },
+            skip: 0,
+            take: 10,
+            orderBy: { createdAt: 'desc' }
+        });
+        expect(prisma.order.count).toHaveBeenCalledWith({
+            where: { userId: 1 }
+        });
     });
 });
