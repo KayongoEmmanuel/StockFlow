@@ -68,9 +68,13 @@ describe('GET /orders', () => {
 
         // Assert the response status and body
         expect(response.status).toBe(200);
+
         expect(response.body).toEqual({
-            orders: mockOrders,
-            totalOrders: mockOrders.length
+            data: mockOrders,
+            totalPages: 1,
+            currentPage: 1,
+            previousPage: false,
+            nextPage: false
         });
 
         // Assert that the prisma methods were called with the correct parameters
