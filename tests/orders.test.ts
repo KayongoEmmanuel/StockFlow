@@ -2,9 +2,10 @@ import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals';
 
+process.env.JWT_SECRET = 'test-jwt-secret';
 
 // If we want to ge the prisma client from the prismaconfig.ts file, we need to mock it first before importing the app.ts file.
-jest.unstable_mockModule('../src/prismaconfig', () => ({
+jest.unstable_mockModule('../src/config/prismaconfig', () => ({
     default: {
         order: {
             findMany: jest.fn(),
@@ -14,7 +15,7 @@ jest.unstable_mockModule('../src/prismaconfig', () => ({
     },
 }));
 
-const { default: prisma } = await import('../src/prismaconfig');
+const { default: prisma } = await import('../src/config/prismaconfig');
 const { default: app } = await import('../src/app');
 
 
@@ -24,7 +25,7 @@ describe('GET /orders', () => {
     beforeEach(() => {
         token = jwt.sign(
             { userId: 1 },
-            process.env.JWT_SECRET || 'secret',
+            process.env.JWT_SECRET,
             { expiresIn: '1d' }
         );
     });

@@ -1,4 +1,4 @@
-import prisma from "../../prismaconfig";
+import prisma from "../../config/prismaconfig";
 import { Request, Response } from "express";
 import express from "express";
 
