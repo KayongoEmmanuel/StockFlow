@@ -1,6 +1,6 @@
 import express from 'express';
 import { Request, Response } from 'express';
-import prisma from '../../prismaconfig';
+import prisma from '../../config/prismaconfig';
 import { Prisma } from '@prisma/client';
 
 

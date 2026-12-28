@@ -3,6 +3,8 @@ import bcrypt from "bcrypt";
 import request from "supertest";
 import { jest, describe, it ,afterEach,expect, beforeAll,beforeEach } from "@jest/globals";
 
+process.env.JWT_SECRET = 'test-jwt-secret';
+
 jest.unstable_mockModule('../src/prismaconfig', () => ({
     default: {
         user: {
@@ -17,7 +19,7 @@ const { default: app } = await import('../src/app');
 
 describe('POST /register', () => {
     beforeEach(() => {
-        const token: string = jwt.sign({ userId: 1 }, process.env.JWT_SECRET || 'secret', { expiresIn: '1d' }) ;
+        const token: string = jwt.sign({ userId: 1 }, process.env.JWT_SECRET, { expiresIn: '1d' }) ;
     });
     afterEach(() => {
         jest.clearAllMocks();

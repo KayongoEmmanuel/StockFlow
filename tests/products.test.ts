@@ -2,7 +2,7 @@ import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals';
 
-process.env.JWT_SECRET = 'secret';
+process.env.JWT_SECRET = 'test-jwt-secret';
 // when someone runs the test to get prisma client give thenm the object below instead of the actual prisma client.
 jest.unstable_mockModule('../src/prismaconfig', () => ({
     default: {
@@ -28,7 +28,7 @@ describe('GET /products', () => {
     beforeEach(() => {
         token = jwt.sign(
             { userId: 1 },
-            process.env.JWT_SECRET || 'secret',
+            process.env.JWT_SECRET,
             { expiresIn: '1d' }
         );
     });

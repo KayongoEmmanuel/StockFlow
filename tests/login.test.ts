@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals';
 
-process.env.JWT_SECRET = 'secret';
+process.env.JWT_SECRET = 'test-jwt-secret';
 
 jest.unstable_mockModule('../src/prismaconfig', () => ({
     default: {
@@ -19,7 +19,7 @@ const { default: app } = await import('../src/app');
 
 describe('POST /login', () => {
     beforeEach(() => {
-        const token: string = jwt.sign({ userId: 1 }, process.env.JWT_SECRET || 'secret', { expiresIn: '1d' });
+        const token: string = jwt.sign({ userId: 1 }, process.env.JWT_SECRET, { expiresIn: '1d' });
     });
     afterEach(() => {
         jest.clearAllMocks();

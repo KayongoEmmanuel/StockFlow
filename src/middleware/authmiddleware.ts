@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { Request, Response, NextFunction } from 'express';
-import dotenv from 'dotenv';
-dotenv.config();
+import jwtSecret from '../config/jwtconfig';
 
 // Create a custom type for the request object to include userId
 interface AuthenticatedRequest extends Request {
@@ -23,8 +22,6 @@ function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunc
         res.status(401).json({ message: 'Failed to authenticate user!' });
         return;
     }
-
-    const jwtSecret: string = process.env.JWT_SECRET || 'default_secret_key';
 
     try {
         // This line throws an error if the token is expired or invalid

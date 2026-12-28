@@ -1,8 +1,9 @@
 
 import express, { Request, Response } from 'express';
-import prisma from '../../prismaconfig';
+import prisma from '../../config/prismaconfig';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
+import jwtSecret from '../../config/jwtconfig';
 
 // 1. Request types
 type SignupBody = {
@@ -83,7 +84,7 @@ authrouter.post('/register', async (req: Request<SignupBody>, res: Response<Auth
                 },
                 token: jwt.sign(
                     { userId: newUser.id },
-                    process.env.JWT_SECRET || 'secret',
+                    jwtSecret,
                     { expiresIn: '1d' }
                 )
             });
@@ -133,13 +134,6 @@ authrouter.post('/login', async (req: Request<LoginBody>,res: Response<AuthRespo
                 return res.status(401).json({
                     message: 'Invalid email or password'
                 });
-            }
-
-            // Validate JWT secret
-            const jwtSecret = process.env.JWT_SECRET;
-
-            if (!jwtSecret) {
-                throw new Error('JWT_SECRET is not configured');
             }
 
             // Create typed JWT payload
