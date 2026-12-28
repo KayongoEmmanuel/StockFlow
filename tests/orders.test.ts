@@ -52,11 +52,11 @@ describe('GET /orders', () => {
 
         // Mock the retrieving of the orders and the total count of orders for user 2
         jest.mocked(prisma.order.findMany).mockResolvedValue(mockOrders);
-        const count = jest.mocked(prisma.order.count).mockResolvedValue(mockOrders.length);
+        jest.mocked(prisma.order.count).mockResolvedValue(mockOrders.length);
 
         jest.mocked(prisma.$transaction).mockResolvedValue([
             mockOrders,
-            count
+            mockOrders.length
         ])
 
 
@@ -70,7 +70,12 @@ describe('GET /orders', () => {
         expect(response.status).toBe(200);
 
         expect(response.body).toEqual({
-            data: mockOrders,
+            // The mockOrders return actual dates yet they are expected to return strings.
+            data: mockOrders.map((order) => ({
+                ...order,
+                createdAt: order.createdAt.toISOString(),
+                updatedAt: order.updatedAt.toISOString()
+            })),
             totalPages: 1,
             currentPage: 1,
             previousPage: false,
