@@ -5,7 +5,7 @@ import { jest, describe, it ,afterEach,expect, beforeAll,beforeEach } from "@jes
 
 process.env.JWT_SECRET = 'test-jwt-secret';
 
-jest.unstable_mockModule('../src/prismaconfig', () => ({
+jest.unstable_mockModule('../src/config/prismaconfig', () => ({
     default: {
         user: {
             create: jest.fn(),
@@ -14,7 +14,7 @@ jest.unstable_mockModule('../src/prismaconfig', () => ({
     },
 }));
 
-const { default: prisma } = await import('../src/prismaconfig');
+const { default: prisma } = await import('../src/config/prismaconfig');
 const { default: app } = await import('../src/app');
 
 describe('POST /register', () => {

@@ -4,7 +4,7 @@ import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals
 
 process.env.JWT_SECRET = 'test-jwt-secret';
 // when someone runs the test to get prisma client give thenm the object below instead of the actual prisma client.
-jest.unstable_mockModule('../src/prismaconfig', () => ({
+jest.unstable_mockModule('../src/config/prismaconfig', () => ({
     default: {
         user: {
             findUnique: jest.fn()
@@ -18,7 +18,7 @@ jest.unstable_mockModule('../src/prismaconfig', () => ({
 }));
 
 // why these defaults because they are the main things that are being exported.
-const { default: prisma } = await import('../src/prismaconfig');
+const { default: prisma } = await import('../src/config/prismaconfig');
 const { default: app } = await import('../src/app');
 
 describe('GET /products', () => {
