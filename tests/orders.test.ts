@@ -76,6 +76,7 @@ describe('GET /orders', () => {
                 createdAt: order.createdAt.toISOString(),
                 updatedAt: order.updatedAt.toISOString()
             })),
+            totalOrders: 2,
             totalPages: 1,
             currentPage: 1,
             previousPage: false,
