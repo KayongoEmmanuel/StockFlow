@@ -2,7 +2,7 @@
 import productsRouter from './routes/applicationroutes/products';
 import express from 'express';
 import { Request, Response } from 'express';
-import authrouter from './routes/authroutes/registration';
+import authRouter from './modules/auth/auth.routes';
 import authMiddleware from './middleware/authmiddleware';
 import orderRouter from './routes/applicationroutes/orders';
 import path, {dirname} from 'path';
@@ -17,7 +17,7 @@ const __dirname = dirname(__filename);
 
 // Middleware
 app.use(express.json());
-app.use('/auth',authrouter);
+app.use('/auth', authRouter);
 app.use('/products', authMiddleware, productsRouter);
 app.use('/orders', authMiddleware, orderRouter);
 app.use(express.static(path.join(__dirname, 'public')));
