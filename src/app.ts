@@ -1,10 +1,10 @@
 // src/app.ts
-import productsRouter from './routes/applicationroutes/products';
+import productsRouter from './modules/products/products.routes';
 import express from 'express';
 import { Request, Response } from 'express';
 import authRouter from './modules/auth/auth.routes';
 import authMiddleware from './middleware/authmiddleware';
-import orderRouter from './routes/applicationroutes/orders';
+import orderRouter from './modules/orders/orders.routes';
 import path, {dirname} from 'path';
 import { fileURLToPath } from 'url';
 
