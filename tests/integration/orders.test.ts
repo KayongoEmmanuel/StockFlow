@@ -5,7 +5,7 @@ import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals
 process.env.JWT_SECRET = 'test-jwt-secret';
 
 // If we want to ge the prisma client from the prismaconfig.ts file, we need to mock it first before importing the app.ts file.
-jest.unstable_mockModule('../src/config/prismaconfig', () => ({
+jest.unstable_mockModule('../../src/config/prismaconfig', () => ({
     default: {
         order: {
             findMany: jest.fn(),
@@ -15,8 +15,8 @@ jest.unstable_mockModule('../src/config/prismaconfig', () => ({
     },
 }));
 
-const { default: prisma } = await import('../src/config/prismaconfig');
-const { default: app } = await import('../src/app');
+const { default: prisma } = await import('../../src/config/prismaconfig');
+const { default: app } = await import('../../src/app');
 
 
 describe('GET /orders', () => {
@@ -94,5 +94,15 @@ describe('GET /orders', () => {
         expect(prisma.order.count).toHaveBeenCalledWith({
             where: { userId: 1 }
         });
+    });
+
+    it('should reject an invalid bearer token', async () => {
+        const response = await request(app)
+            .get('/orders')
+            .set('Authorization', 'Bearer invalid-token');
+
+        expect(response.status).toBe(401);
+        expect(response.body).toEqual({ message: 'Invalid token.' });
+        expect(prisma.order.findMany).not.toHaveBeenCalled();
     });
 });

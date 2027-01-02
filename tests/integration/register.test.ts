@@ -5,7 +5,7 @@ import { jest, describe, it ,afterEach,expect, beforeAll,beforeEach } from "@jes
 
 process.env.JWT_SECRET = 'test-jwt-secret';
 
-jest.unstable_mockModule('../src/config/prismaconfig', () => ({
+jest.unstable_mockModule('../../src/config/prismaconfig', () => ({
     default: {
         user: {
             create: jest.fn(),
@@ -14,8 +14,8 @@ jest.unstable_mockModule('../src/config/prismaconfig', () => ({
     },
 }));
 
-const { default: prisma } = await import('../src/config/prismaconfig');
-const { default: app } = await import('../src/app');
+const { default: prisma } = await import('../../src/config/prismaconfig');
+const { default: app } = await import('../../src/app');
 
 describe('POST /register', () => {
     beforeEach(() => {
@@ -46,5 +46,12 @@ describe('POST /register', () => {
       // ASSERT: Verify the outcomes    
         expect(response.status).toBe(201);
         expect(response.body).toHaveProperty('token'); 
+    });
+
+    it('should reject requests with missing registration fields', async () => {
+      const response = await request(app).post('/auth/register').send({ email: 'ada@example.com' });
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({ message: 'Invalid input' });
+      expect(prisma.user.findUnique).not.toHaveBeenCalled();
     });
 });    

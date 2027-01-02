@@ -4,7 +4,7 @@ import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals
 
 process.env.JWT_SECRET = 'test-jwt-secret';
 // when someone runs the test to get prisma client give thenm the object below instead of the actual prisma client.
-jest.unstable_mockModule('../src/config/prismaconfig', () => ({
+jest.unstable_mockModule('../../src/config/prismaconfig', () => ({
     default: {
         user: {
             findUnique: jest.fn()
@@ -18,8 +18,8 @@ jest.unstable_mockModule('../src/config/prismaconfig', () => ({
 }));
 
 // why these defaults because they are the main things that are being exported.
-const { default: prisma } = await import('../src/config/prismaconfig');
-const { default: app } = await import('../src/app');
+const { default: prisma } = await import('../../src/config/prismaconfig');
+const { default: app } = await import('../../src/app');
 
 describe('GET /products', () => {
 
@@ -122,6 +122,16 @@ describe('GET /products', () => {
         expect(response.status).toBe(401);
 
         // Prisma should not be queried
+        expect(prisma.product.findMany).not.toHaveBeenCalled();
+    });
+
+    it('should reject a non-numeric page before querying Prisma', async () => {
+        const response = await request(app)
+            .get('/products?page=bad')
+            .set('Authorization', `Bearer ${token}`);
+
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({ message: 'Page and limit must be valid numbers' });
         expect(prisma.product.findMany).not.toHaveBeenCalled();
     });
 });

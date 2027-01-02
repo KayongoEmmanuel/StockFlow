@@ -5,6 +5,8 @@
   "main": "server.js",
   "scripts": {
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:unit": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand tests/unit",
+    "test:integration": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand tests/integration",
     "dev": "tsx src/server.ts"
   },
   "repository": {

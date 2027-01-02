@@ -6,7 +6,7 @@ import { jest, describe, it, afterEach, expect, beforeEach } from '@jest/globals
 
 process.env.JWT_SECRET = 'test-jwt-secret';
 
-jest.unstable_mockModule('../src/config/prismaconfig', () => ({
+jest.unstable_mockModule('../../src/config/prismaconfig', () => ({
     default: {
         user: {
             findUnique: jest.fn()
@@ -14,8 +14,8 @@ jest.unstable_mockModule('../src/config/prismaconfig', () => ({
     },
 }));
 
-const { default: prisma } = await import('../src/config/prismaconfig');
-const { default: app } = await import('../src/app');
+const { default: prisma } = await import('../../src/config/prismaconfig');
+const { default: app } = await import('../../src/app');
 
 describe('POST /login', () => {
     beforeEach(() => {
@@ -56,5 +56,12 @@ describe('POST /login', () => {
         // Verify that a token was returned
         expect(response.body).toHaveProperty('token');
         expect(typeof response.body.token).toBe('string');
+    });
+
+    it('should reject requests with missing login fields', async () => {
+        const response = await request(app).post('/auth/login').send({ email: 'ada@example.com' });
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({ message: 'Invalid input' });
+        expect(prisma.user.findUnique).not.toHaveBeenCalled();
     });
 });
